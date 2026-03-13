@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   STYLES: auth.css
+   Login / Signup modal styles.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Overlay ──────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position:        fixed;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.5);
+  z-index:         var(--z-modal);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  opacity:         0;
+  pointer-events:  none;
+  transition:      opacity var(--transition);
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open {
+  opacity:        1;
+  pointer-events: all;
+}
+
+/* ── Modal panel ──────────────────────────────────────────────────────────── */
+.modal {
+  background:  white;
+  width:       460px;
+  max-width:   95vw;
+  max-height:  90vh;
+  overflow-y:  auto;
+  padding:     56px 48px;
+  position:    relative;
+  transform:   translateY(20px);
+  transition:  transform var(--transition);
+}
+
+.modal-overlay.open .modal {
+  transform: translateY(0);
+}
+
+/* ── Close button ─────────────────────────────────────────────────────────── */
+.modal-close {
+  position:   absolute;
+  top:        20px;
+  right:      20px;
+  background: none;
+  border:     none;
+  font-size:  1.2rem;
+  cursor:     pointer;
+  color:      var(--color-muted);
+  transition: color var(--transition);
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--color-text);
+}
+
+/* ── Modal header ─────────────────────────────────────────────────────────── */
+.modal-logo {
+  font-family:    var(--ff-display);
+  font-size:      1.4rem;
+  font-weight:    var(--fw-medium);
+  letter-spacing: 0.1em;
+  margin-bottom:  8px;
+}
+
+.modal-logo span {
+  color: var(--color-accent);
+}
+
+.modal-subtitle {
+  font-size:      0.78rem;
+  color:          var(--color-muted);
+  margin-bottom:  40px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Tab switcher ─────────────────────────────────────────────────────────── */
+.auth-tabs {
+  display:       flex;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.auth-tab {
+  flex:           1;
+  padding:        12px;
+  background:     none;
+  border:         none;
+  border-bottom:  2px solid transparent;
+  margin-bottom:  -1px;
+  font-family:    var(--ff-body);
+  font-size:      0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor:         pointer;
+  color:          var(--color-muted);
+  transition:     all var(--transition);
+}
+
+.auth-tab.active {
+  color:              var(--color-text);
+  border-bottom-color: var(--color-text);
+}
+
+/* ── Form fields ──────────────────────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display:        block;
+  font-size:      0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+  margin-bottom:  8px;
+}
+
+.form-input {
+  width:       100%;
+  padding:     14px 16px;
+  border:      1px solid var(--color-border);
+  background:  none;
+  font-family: var(--ff-body);
+  font-size:   0.9rem;
+  color:       var(--color-text);
+  outline:     none;
+  transition:  border-color var(--transition);
+}
+
+.form-input:focus {
+  border-color: var(--color-text);
+}
+
+.form-input.error {
+  border-color: #c0392b;
+}
+
+.form-input::placeholder {
+  color: var(--color-muted);
+}
+
+.form-error {
+  font-size:      0.68rem;
+  color:          #c0392b;
+  margin-top:     6px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Forgot password link ─────────────────────────────────────────────────── */
+.forgot-link {
+  display:        block;
+  text-align:     right;
+  font-size:      0.68rem;
+  color:          var(--color-muted);
+  text-decoration: underline;
+  cursor:         pointer;
+  background:     none;
+  border:         none;
+  font-family:    var(--ff-body);
+  letter-spacing: 0.05em;
+  margin-top:     -12px;
+  margin-bottom:  20px;
+  transition:     color var(--transition);
+}
+
+.forgot-link:hover {
+  color: var(--color-text);
+}
+
+/* ── Submit button ────────────────────────────────────────────────────────── */
+.form-submit {
+  width:          100%;
+  padding:        16px;
+  background:     var(--color-text);
+  color:          white;
+  border:         none;
+  font-family:    var(--ff-body);
+  font-size:      0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor:         pointer;
+  transition:     background var(--transition);
+  margin-top:     8px;
+  margin-bottom:  24px;
+}
+
+.form-submit:hover {
+  background: var(--color-accent);
+}
+
+.form-submit:disabled {
+  opacity: 0.6;
+  cursor:  not-allowed;
+}
+
+/* ── Social auth divider ──────────────────────────────────────────────────── */
+.divider {
+  display:     flex;
+  align-items: center;
+  gap:         16px;
+  margin-bottom: 20px;
+  color:       var(--color-muted);
+  font-size:   0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.divider::before,
+.divider::after {
+  content:    '';
+  flex:       1;
+  height:     1px;
+  background: var(--color-border);
+}
+
+/* ── Social buttons ───────────────────────────────────────────────────────── */
+.social-btns {
+  display: flex;
+  gap:     10px;
+}
+
+.social-btn {
+  flex:           1;
+  padding:        12px;
+  border:         1px solid var(--color-border);
+  background:     none;
+  font-family:    var(--ff-body);
+  font-size:      0.72rem;
+  letter-spacing: 0.08em;
+  cursor:         pointer;
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  gap:            8px;
+  color:          var(--color-text);
+  transition:     border-color var(--transition);
+}
+
+.social-btn:hover {
+  border-color: var(--color-text);
+}
+
+/* ── Success state ────────────────────────────────────────────────────────── */
+.auth-success {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  gap:             16px;
+  padding:         20px 0;
+  text-align:      center;
+}
+
+.success-icon {
+  font-size: 3rem;
+  color:     var(--color-accent);
+}
+
+.success-text {
+  font-family: var(--ff-display);
+  font-size:   1.4rem;
+}
+
+.success-sub {
+  font-size: 0.8rem;
+  color:     var(--color-muted);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .modal {
+    padding: 40px 24px;
+  }
+}

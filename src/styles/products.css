@@ -1,0 +1,242 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   STYLES: products.css
+   Product listing page, filter bar, and product card styles.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Products page layout ─────────────────────────────────────────────────── */
+.products-page {
+  padding-top:    calc(var(--nav-height) + 48px);
+  padding-bottom: 80px;
+}
+
+.products-header {
+  padding:       0 80px 40px;
+  border-bottom: 1px solid var(--color-border);
+  display:       flex;
+  align-items:   flex-end;
+  justify-content: space-between;
+}
+
+.products-title {
+  font-family:  var(--ff-display);
+  font-size:    2.8rem;
+  font-weight:  var(--fw-light);
+}
+
+.products-count {
+  font-size:     0.8rem;
+  color:         var(--color-muted);
+  margin-bottom: 8px;
+}
+
+/* ── Filters / sort bar ───────────────────────────────────────────────────── */
+.filters-bar {
+  padding:       24px 80px;
+  border-bottom: 1px solid var(--color-border);
+  display:       flex;
+  gap:           12px;
+  align-items:   center;
+  flex-wrap:     wrap;
+}
+
+.filter-btn {
+  padding:        8px 20px;
+  font-family:    var(--ff-body);
+  font-size:      0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border:         1px solid var(--color-border);
+  background:     none;
+  cursor:         pointer;
+  transition:     all var(--transition);
+  color:          var(--color-text);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-text);
+}
+
+.filter-btn.active {
+  background:   var(--color-text);
+  color:        white;
+  border-color: var(--color-text);
+}
+
+.filter-divider {
+  width:      1px;
+  height:     24px;
+  background: var(--color-border);
+  margin:     0 4px;
+}
+
+.sort-select {
+  margin-left:    auto;
+  padding:        8px 16px;
+  font-family:    var(--ff-body);
+  font-size:      0.72rem;
+  letter-spacing: 0.08em;
+  border:         1px solid var(--color-border);
+  background:     none;
+  cursor:         pointer;
+  color:          var(--color-text);
+  outline:        none;
+  transition:     border-color var(--transition);
+}
+
+.sort-select:focus {
+  border-color: var(--color-text);
+}
+
+/* ── Products grid ────────────────────────────────────────────────────────── */
+.products-grid {
+  padding:               48px 80px;
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap:                   32px var(--card-gap);
+}
+
+/* ── Product card ─────────────────────────────────────────────────────────── */
+.product-card {
+  cursor:    pointer;
+  animation: fadeIn 0.5s ease both;
+}
+
+.product-image-wrap {
+  aspect-ratio:  3/4;
+  position:      relative;
+  overflow:      hidden;
+  background:    var(--color-surface);
+  margin-bottom: 16px;
+}
+
+.product-emoji-display {
+  position:   absolute;
+  inset:      0;
+  display:    flex;
+  align-items: center;
+  justify-content: center;
+  font-size:  6rem;
+  opacity:    0.2;
+  user-select: none;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.product-card:hover .product-emoji-display {
+  transform: scale(1.08);
+  opacity:   0.28;
+}
+
+.product-gradient {
+  position: absolute;
+  inset:    0;
+}
+
+/* ── Badges ───────────────────────────────────────────────────────────────── */
+.product-badge {
+  position:       absolute;
+  top:            12px;
+  left:           12px;
+  padding:        4px 10px;
+  font-size:      0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight:    var(--fw-medium);
+}
+
+.badge-new {
+  background: var(--color-text);
+  color:      white;
+}
+
+.badge-sale {
+  background: var(--color-accent);
+  color:      white;
+}
+
+/* ── Hover actions ────────────────────────────────────────────────────────── */
+.product-actions {
+  position:   absolute;
+  bottom:     -48px;
+  left:       0;
+  right:      0;
+  padding:    0 12px 12px;
+  display:    flex;
+  gap:        8px;
+  transition: bottom 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+  bottom: 0;
+}
+
+.quick-add {
+  flex:           1;
+  padding:        12px;
+  background:     rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border:         none;
+  font-family:    var(--ff-body);
+  font-size:      0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor:         pointer;
+  transition:     background var(--transition);
+}
+
+.quick-add:hover {
+  background: white;
+}
+
+.wishlist-btn {
+  width:           44px;
+  padding:         12px;
+  background:      rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border:          none;
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       1rem;
+  transition:      background var(--transition);
+}
+
+.wishlist-btn:hover {
+  background: white;
+}
+
+/* ── Product info ─────────────────────────────────────────────────────────── */
+.product-name {
+  font-family:   var(--ff-display);
+  font-size:     1.1rem;
+  font-weight:   var(--fw-regular);
+  margin-bottom: 6px;
+}
+
+.product-price {
+  font-size:   0.85rem;
+  color:       var(--color-text);
+  display:     flex;
+  gap:         10px;
+  align-items: center;
+}
+
+.price-original {
+  color:            var(--color-muted);
+  text-decoration:  line-through;
+  font-size:        0.78rem;
+}
+
+.price-sale {
+  color: var(--color-accent);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .products-header,
+  .filters-bar,
+  .products-grid {
+    padding-left:  32px;
+    padding-right: 32px;
+  }
+}
